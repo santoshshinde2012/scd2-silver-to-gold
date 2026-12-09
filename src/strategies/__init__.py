@@ -1,4 +1,4 @@
-"""The three Gold designs from the article, plus the ways Gold can apply change rows."""
+"""The three Gold designs, plus the ways Gold can apply change rows."""
 
 from __future__ import annotations
 

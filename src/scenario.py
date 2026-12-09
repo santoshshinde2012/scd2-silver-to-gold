@@ -1,4 +1,4 @@
-"""The article's example, step by step. Orchestration only: it depends on protocols and strategies."""
+"""The example, step by step. Orchestration only: it depends on protocols and strategies."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ Row = tuple[str, str, str, str | None]
 
 @dataclass(frozen=True)
 class ScenarioResult:
-    """Every number the article quotes from the local run."""
+    """Every number the local run reports."""
 
     change_rows_for_one_move: list[str]
     silver_42: SpanStats

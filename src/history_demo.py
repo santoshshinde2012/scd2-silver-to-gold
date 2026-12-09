@@ -26,7 +26,7 @@ def run(lake: Path, seed_file: Path = SEED_FILE) -> ScenarioResult:
 
 
 def report(r: ScenarioResult) -> list[str]:
-    """The lines the article quotes, in order."""
+    """The lines the demo prints, in order."""
     return [
         f"deltalake {deltalake.__version__} on local disk; not a Databricks runtime",
         f"1. One move wrote these change rows: {r.change_rows_for_one_move}. "
