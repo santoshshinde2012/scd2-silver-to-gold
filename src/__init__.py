@@ -1,7 +1,4 @@
-"""Gold history from a Silver SCD type 2 table: three designs, run on local Delta tables.
-
-Companion code for the article "Silver Already Keeps History. Why Is Gold Building It Again?".
-"""
+"""Gold history from a Silver SCD type 2 table: three designs, run on local Delta tables."""
 
 from __future__ import annotations
 

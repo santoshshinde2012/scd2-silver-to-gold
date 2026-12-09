@@ -1,7 +1,7 @@
 [project]
 name = "gold-history-companion"
 version = "1.0.0"
-description = "Companion code for 'Silver Already Keeps History. Why Is Gold Building It Again?': three Gold history designs on local Delta tables."
+description = "Three Gold history designs on local Delta tables, built from a Silver SCD type 2 table."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Santosh Shinde" }]

@@ -2,7 +2,7 @@
 
 **Three ways to reuse Silver history in Gold, with an executable local Delta Lake example.**
 
-Companion code for **Silver Already Keeps History. Why Is Gold Building It Again?** The project demonstrates how copying an existing history table and replaying its changes can duplicate history, then compares three designs for avoiding that mistake.
+This project demonstrates how copying an existing history table and replaying its changes can duplicate history, then compares three designs for avoiding that mistake.
 
 Silver represents the curated source layer; Gold represents its downstream analytical model. A **slowly changing dimension, Type 2 (SCD Type 2)** preserves historical values as validity periods. A **change data feed (CDF)** records the row changes used to maintain a downstream copy.
 
@@ -77,7 +77,7 @@ Pune    Ravi     [2026-03-15, 2026-06-01)
 Mumbai  Ravi     [2026-06-01, open)
 ```
 
-The executable prints all outcomes. [`test_article_claims.py`](tests/test_article_claims.py) checks the reported values against a real temporary Delta table.
+The executable prints all outcomes. [`test_example_results.py`](tests/test_example_results.py) checks the reported values against a real temporary Delta table.
 
 ## Example output
 
@@ -166,7 +166,7 @@ The current structure is useful; it does not require adding an inheritance hiera
 │       └── option_3_own_history.py   # Temporal and current-adviser joins
 ├── tests/
 │   ├── conftest.py                  # Temporary Delta scenario fixture and frame helper
-│   ├── test_article_claims.py       # End-to-end checks of the example results
+│   ├── test_example_results.py      # End-to-end checks of the example results
 │   ├── test_spans.py                # Interval and history helper tests
 │   └── test_strategies.py           # Policy tests with an in-memory reader
 ├── Makefile
