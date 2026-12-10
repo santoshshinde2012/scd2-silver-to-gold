@@ -9,7 +9,7 @@ import pyarrow as pa
 from deltalake import DeltaTable, write_deltalake
 
 from .models import CHANGE_ORDER, SPAN_COLUMNS, Move
-from .spans import normalise
+from .spans import normalize
 
 SPAN_SCHEMA = pa.schema(
     [
@@ -63,7 +63,7 @@ class DeltaHistoryRepository:
         return DeltaTable(self.path).version()
 
     def read(self, version: int | None = None) -> pd.DataFrame:
-        return normalise(DeltaTable(self.path, version=version).to_pandas())
+        return normalize(DeltaTable(self.path, version=version).to_pandas())
 
     def changes(self, start: int, end: int | None = None) -> pd.DataFrame:
         """Change rows with commit version from `start` to `end`, in the order they should be applied."""

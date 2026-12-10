@@ -1,4 +1,4 @@
-"""Span helpers: normalise a frame, compare two histories, and count what can go wrong."""
+"""Span helpers: normalize a frame, compare two histories, and count what can go wrong."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def span_end(value: Any) -> str | None:
     return value
 
 
-def normalise(frame: pd.DataFrame) -> pd.DataFrame:
+def normalize(frame: pd.DataFrame) -> pd.DataFrame:
     """Keep the span columns, use None for open ends, and sort by the span key."""
     out = frame[SPAN_COLUMNS].copy()
     out["valid_to"] = pd.Series([span_end(v) for v in out["valid_to"]], index=out.index, dtype=object)
@@ -25,7 +25,7 @@ def normalise(frame: pd.DataFrame) -> pd.DataFrame:
 
 def same_history(a: pd.DataFrame, b: pd.DataFrame) -> bool:
     """True when two tables hold exactly the same spans."""
-    return normalise(a).astype(str).equals(normalise(b).astype(str))
+    return normalize(a).astype(str).equals(normalize(b).astype(str))
 
 
 def overlaps(a_from: str, a_to: str | None, b_from: str, b_to: str | None) -> bool:
