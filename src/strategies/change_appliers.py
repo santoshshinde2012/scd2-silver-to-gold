@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from ..models import SPAN_KEY
-from ..spans import normalise
+from ..spans import normalize
 
 NEW_VALUES = ("insert", "update_postimage")
 
@@ -20,7 +20,7 @@ class AppendChangedRows:
 
     def apply(self, gold: pd.DataFrame, changes: pd.DataFrame) -> pd.DataFrame:
         new_rows = changes[changes["_change_type"].isin(NEW_VALUES)]
-        return normalise(pd.concat([gold, new_rows], ignore_index=True))
+        return normalize(pd.concat([gold, new_rows], ignore_index=True))
 
 
 @dataclass(frozen=True)
@@ -34,7 +34,7 @@ class UpsertBySpanKey:
         for row in changes.to_dict("records"):
             if row["_change_type"] in NEW_VALUES:
                 out.loc[(row["customer_id"], row["valid_from"]), ["city", "valid_to"]] = [row["city"], row["valid_to"]]
-        return normalise(out.reset_index())
+        return normalize(out.reset_index())
 
 
 @dataclass(frozen=True)
@@ -51,4 +51,4 @@ class MirrorBySpanKey:
                 out = out.drop(index=key, errors="ignore")
             elif row["_change_type"] in NEW_VALUES:
                 out.loc[key, ["city", "valid_to"]] = [row["city"], row["valid_to"]]
-        return normalise(out.reset_index())
+        return normalize(out.reset_index())
